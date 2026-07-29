@@ -23,6 +23,17 @@
     document.body.classList.toggle('menu-open', !open);
   });
   navLinks.forEach(link => link.addEventListener('click', closeMenu));
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+    const menuOpen = menuButton?.getAttribute('aria-expanded') === 'true';
+    if (!menuOpen) return;
+    if (nav?.contains(target) || menuButton?.contains(target)) return;
+    closeMenu();
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1050) closeMenu();
+  });
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
