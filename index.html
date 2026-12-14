@@ -98,7 +98,7 @@
         <div class="container hero-layout">
           <div class="hero-copy reveal">
             <div class="edition-pill">
-              <span></span> Inaugural Edition · Chennai · 2025
+              <span></span> 2nd Edition · Chennai · 2026
             </div>
             <p class="hero-kicker">Echoes of Tradition. Rhythms of Tomorrow.</p>
             <h1 id="hero-title">
@@ -119,18 +119,9 @@
             </div>
           </div>
 
-          <aside class="hero-card reveal" aria-label="Event details">
-            <img
-              src="assets/images/brand-mark.webp"
-              alt="The Musical I Can Awards"
-            />
-            <div class="hero-card-details">
-              <div><span>Date</span><strong>06 November 2025</strong></div>
-              <div>
-                <span>Venue</span
-                ><strong>Egmore Museum Theatre, Chennai</strong>
-              </div>
-            </div>
+          <aside class="hero-card event-2026-card reveal" aria-label="2026 event invitation">
+            <img src="assets/images/secondedition.jpg" alt="The Musical I Can Awards 2026, second edition, Victoria Hall, Chennai, December 21" />
+            <a class="button button-gold" href="./assets/downloads/TMICA-Deck-2026.pdf" download="TMICA-Deck-2026.pdf" data-event-download>Download PDF</a>
           </aside>
         </div>
 
@@ -1188,7 +1179,7 @@
       <div class="container footer-bottom">
         <div class="footer-bottom-links">
           <a
-            href="https://www.instagram.com/tieupeventschennai?igsh=anluc3MxaGJmZDZo"
+            href="https://www.instagram.com/tmicaawards/"
             target="_blank"
             rel="noopener"
             >Instagram</a
@@ -1224,7 +1215,7 @@
     </a>
     <a
       class="floating-social floating-social-instagram"
-      href="https://www.instagram.com/tieupeventschennai?igsh=anluc3MxaGJmZDZo"
+      href="https://www.instagram.com/tmicaawards/"
         target="_blank"
         rel="noopener"
         aria-label="Open Instagram"
@@ -1272,6 +1263,257 @@
       </figure>
     </div>
 
+    <dialog id="event-popup" class="event-popup" aria-labelledby="event-popup-title">
+      <button class="event-popup-close" type="button" aria-label="Close event announcement">×</button>
+      <img src="assets/images/secondedition.jpg" alt="2026 event announcement" />
+      <div class="event-popup-copy">
+        <p class="hero-kicker">2nd Edition · Chennai</p>
+        <h2 id="event-popup-title">The Musical I Can Awards 2026</h2>
+        <p>21 December 2026 · 6 PM onwards<br>Victoria Hall, Park Town, Chennai</p>
+        <a class="button button-gold" href="./assets/downloads/TMICA-Deck-2026.pdf" download="TMICA-Deck-2026.pdf" data-event-download>Download PDF</a>
+      </div>
+    </dialog>
+    <style>
+      /* =========================================
+   2026 EVENT POPUP - PREMIUM DESIGN
+========================================= */
+
+.event-popup {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(760px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    padding: 24px;
+    background: #0b141e;
+    color: #ffffff;
+    border: 1px solid rgba(218, 174, 104, 0.65);
+    border-radius: 16px;
+    box-sizing: border-box;
+    overflow: auto;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+}
+
+.event-popup:not([open]) {
+    display: none;
+}
+
+.event-popup[open] {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    align-items: center;
+    gap: 28px;
+    animation: eventPopupIn 0.35s ease-out;
+}
+
+/* Background overlay */
+
+.event-popup::backdrop {
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(6px);
+}
+
+/* Poster image */
+
+.event-popup > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 70dvh;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+/* Close button */
+
+.event-popup .event-popup-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    background: #19232e;
+    color: #ffffff;
+    font-size: 23px;
+    font-family: Arial, sans-serif;
+    font-weight: 400;
+    line-height: 1;
+    outline: none;
+    box-shadow: none;
+    cursor: pointer;
+    z-index: 10;
+    transition: background 0.2s ease;
+}
+
+.event-popup .event-popup-close::before,
+.event-popup .event-popup-close::after {
+    display: none;
+}
+
+.event-popup .event-popup-close:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.event-popup .event-popup-close:focus-visible {
+    outline: 2px solid #e9bc73;
+    outline-offset: 3px;
+}
+
+.event-popup .event-popup-close:hover {
+    background: #dcb16b;
+    color: #09121d;
+}
+
+/* Content section */
+
+.event-popup-copy {
+    min-width: 0;
+    padding: 12px 8px 12px 0;
+}
+
+.event-popup-copy .hero-kicker {
+    color: #e9bc73;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin: 0 0 14px;
+    text-transform: uppercase;
+}
+
+.event-popup-copy h2 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 500;
+    line-height: 1.15;
+    color: #ffffff;
+    margin: 0 0 18px;
+}
+
+.event-popup-copy p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #d5dbe2;
+    margin: 0 0 20px;
+}
+
+/* Download PDF button */
+
+.event-popup-copy .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(
+        135deg,
+        #f3ce89,
+        #d4a354
+    );
+    color: #101010;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    box-shadow: none;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.event-popup-copy .button:hover {
+    background: #f5d69e;
+    transform: translateY(-2px);
+}
+
+/* Popup animation */
+
+@keyframes eventPopupIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+
+    .event-popup {
+        width: calc(100% - 28px);
+        max-width: 380px;
+        max-height: calc(100dvh - 28px);
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .event-popup[open] {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .event-popup > img {
+        width: 100%;
+        max-height: 45dvh;
+        object-fit: contain;
+        margin: 0 auto;
+    }
+
+    .event-popup-copy {
+        padding: 4px;
+        text-align: center;
+    }
+
+    .event-popup-copy .hero-kicker {
+        font-size: 10px;
+        margin-bottom: 8px;
+    }
+
+    .event-popup-copy h2 {
+        font-size: 27px;
+        line-height: 1.15;
+        margin-bottom: 10px;
+    }
+
+    .event-popup-copy p {
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 14px;
+    }
+
+    .event-popup-copy .button {
+        width: 100%;
+        min-height: 44px;
+        font-size: 12px;
+    }
+
+    .event-popup .event-popup-close {
+        top: 8px;
+        right: 8px;
+        width: 30px;
+        height: 30px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .event-popup[open] {
+        animation: none;
+    }
+}
+    </style>
     <script src="assets/js/main.js" defer></script>
+    <script src="assets/js/event-popup.js" defer></script>
   </body>
 </html>
